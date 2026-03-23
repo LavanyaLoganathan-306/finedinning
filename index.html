@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Silver Spoon — Fine Dining</title>
+  <link rel="stylesheet" href="style.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Jost:wght@300;400;500&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+</head>
+<body>
+
+  <!-- NAV -->
+  <nav class="navbar" id="navbar">
+    <div class="nav-brand">SILVER SPOON</div>
+    <ul class="nav-links">
+      <li><a href="#home">Home</a></li>
+      <li><a href="#about">About</a></li>
+      <li><a href="mainmenu.html">Menu</a></li>
+      <li><a href="reservation.html">Reserve</a></li>
+      <li><a href="contact.html">Contact</a></li>
+    </ul>
+    <div class="nav-toggle" onclick="toggleMenu()"><i class="fa fa-bars"></i></div>
+  </nav>
+
+  <!-- HERO -->
+  <section class="hero" id="home">
+    <div class="hero-overlay"></div>
+    <div class="hero-content">
+      <p class="hero-eyebrow">Est. 2024 · Chennai</p>
+      <h1 class="hero-title">Fine Dining<br/><em>Reimagined</em></h1>
+      <p class="hero-sub">Taste your favourites, crafted to perfection.</p>
+      <div class="hero-btns">
+        <a href="mainmenu.html" class="btn-primary">View Menu</a>
+        <a href="reservation.html" class="btn-outline">Book a Table</a>
+      </div>
+    </div>
+    <div class="scroll-hint"><span></span></div>
+  </section>
+
+  <!-- ABOUT -->
+  <section class="about-section" id="about">
+    <div class="about-grid">
+      <div class="about-img">
+        <img src="https://images.unsplash.com/photo-1414235077428-338989a2e8c0?w=800&q=80" alt="Restaurant interior"/>
+        <div class="about-badge">
+          <span class="badge-num">10+</span>
+          <span class="badge-text">Years of<br/>Excellence</span>
+        </div>
+      </div>
+      <div class="about-text">
+        <span class="section-label">Our Story</span>
+        <h2>Where Every Dish<br/>Tells a Story</h2>
+        <p>Welcome to <strong>Silver Spoon</strong> — where the art of fine dining meets warm Tamil hospitality. Our chefs blend modern culinary techniques with timeless recipes, using only the freshest, most carefully selected ingredients.</p>
+        <p>Whether you're celebrating a special occasion or simply indulging in an evening out, we promise an atmosphere of quiet sophistication and unforgettable taste.</p>
+        <div class="about-stats">
+          <div class="stat"><span>50+</span><label>Dishes</label></div>
+          <div class="stat"><span>4.9★</span><label>Rating</label></div>
+          <div class="stat"><span>500+</span><label>Happy Guests/mo</label></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FEATURED MENU PREVIEW -->
+  <section class="featured-section">
+    <div class="container">
+      <span class="section-label">Chef's Picks</span>
+      <h2>Today's Highlights</h2>
+      <div class="featured-grid" id="featured-grid">
+        <!-- Loaded from JS / API -->
+      </div>
+      <a href="mainmenu.html" class="btn-primary" style="display:inline-block;margin-top:2rem">Full Menu →</a>
+    </div>
+  </section>
+
+  <!-- RESERVATION CTA -->
+  <section class="cta-section">
+    <div class="cta-inner">
+      <span class="section-label" style="color:#e8c97e">Reserve Now</span>
+      <h2>Book Your Table</h2>
+      <p>Experience Silver Spoon — walk-ins welcome, reservations preferred.</p>
+      <a href="reservation.html" class="btn-primary">Make a Reservation</a>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="footer-grid">
+      <div>
+        <div class="footer-brand">SILVER SPOON</div>
+        <p>Fine dining in the heart of Chennai. Open daily 12pm – 11pm.</p>
+      </div>
+      <div>
+        <h4>Quick Links</h4>
+        <ul>
+          <li><a href="mainmenu.html">Menu</a></li>
+          <li><a href="reservation.html">Reservations</a></li>
+          <li><a href="contact.html">Contact Us</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Contact</h4>
+        <p>📍 12, Anna Salai, Chennai – 600002</p>
+        <p>📞 +91 98765 43210</p>
+        <p>✉️ hello@silverspoon.in</p>
+      </div>
+    </div>
+    <div class="footer-bottom">© 2024 Silver Spoon. All rights reserved.</div>
+  </footer>
+
+  <script src="app.js"></script>
+  <script>
+    // Sticky nav
+    window.addEventListener('scroll', () => {
+      document.getElementById('navbar').classList.toggle('scrolled', window.scrollY > 50);
+    });
+    function toggleMenu() {
+      document.querySelector('.nav-links').classList.toggle('open');
+    }
+
+    // Featured dishes — later will come from API
+    const featured = [
+      { name: "Chicken Biryani", desc: "Fragrant basmati, slow-cooked spices", price: "₹260", tag: "Bestseller", emoji: "🍗" },
+      { name: "Paneer Tikka", desc: "Tandoor-grilled cottage cheese, mint chutney", price: "₹120", tag: "Veg", emoji: "🧀" },
+      { name: "Fish Curry Meal", desc: "South Indian style, served with rice & papad", price: "₹250", tag: "Chef's Pick", emoji: "🐟" },
+      { name: "Chocolate Cake", desc: "Warm molten center, vanilla ice cream", price: "₹110", tag: "Dessert", emoji: "🍫" },
+    ];
+    const grid = document.getElementById('featured-grid');
+    featured.forEach(d => {
+      grid.innerHTML += `
+        <div class="feat-card">
+          <div class="feat-emoji">${d.emoji}</div>
+          <span class="feat-tag">${d.tag}</span>
+          <h3>${d.name}</h3>
+          <p>${d.desc}</p>
+          <div class="feat-footer">
+            <strong>${d.price}</strong>
+            <a href="mainmenu.html" class="btn-sm">Order</a>
+          </div>
+        </div>`;
+    });
+  </script>
+</body>
+</html>

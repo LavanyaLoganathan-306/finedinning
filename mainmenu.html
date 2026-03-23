@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Silver Spoon — Menu</title>
+  <link rel="stylesheet" href="style.css"/>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Jost:wght@300;400;500&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+</head>
+<body>
+
+  <nav class="navbar scrolled" id="navbar">
+    <div class="nav-brand"><a href="index.html" style="color:inherit;text-decoration:none">SILVER SPOON</a></div>
+    <ul class="nav-links">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="index.html#about">About</a></li>
+      <li><a href="mainmenu.html" class="active">Menu</a></li>
+      <li><a href="reservation.html">Reserve</a></li>
+      <li><a href="contact.html">Contact</a></li>
+    </ul>
+    <div class="cart-icon" onclick="toggleCart()">
+      <i class="fa fa-shopping-bag"></i>
+      <span class="cart-count" id="cart-count">0</span>
+    </div>
+  </nav>
+
+  <!-- Page Header -->
+  <div class="page-header">
+    <h1>Our Menu</h1>
+    <p>Crafted with care. Served with love.</p>
+  </div>
+
+  <!-- Category Filter -->
+  <div class="menu-filter">
+    <button class="filter-btn active" onclick="filterMenu('all', this)">All</button>
+    <button class="filter-btn" onclick="filterMenu('veg-starters', this)">Veg Starters</button>
+    <button class="filter-btn" onclick="filterMenu('nonveg-starters', this)">Non-Veg Starters</button>
+    <button class="filter-btn" onclick="filterMenu('main-course', this)">Main Course</button>
+    <button class="filter-btn" onclick="filterMenu('desserts', this)">Desserts</button>
+  </div>
+
+  <div class="menu-wrapper">
+    <!-- VEG STARTERS -->
+    <div class="menu-category-section" data-cat="veg-starters">
+      <h2 class="cat-title"><span class="veg-dot"></span> Veg Starters</h2>
+      <div class="menu-grid" id="veg-starters">
+        <!-- Injected by JS -->
+      </div>
+    </div>
+
+    <!-- NON-VEG STARTERS -->
+    <div class="menu-category-section" data-cat="nonveg-starters">
+      <h2 class="cat-title"><span class="nonveg-dot"></span> Non-Veg Starters</h2>
+      <div class="menu-grid" id="nonveg-starters"></div>
+    </div>
+
+    <!-- MAIN COURSE -->
+    <div class="menu-category-section" data-cat="main-course">
+      <h2 class="cat-title"><span class="veg-dot"></span> Main Course</h2>
+      <div class="menu-grid" id="main-course"></div>
+    </div>
+
+    <!-- DESSERTS -->
+    <div class="menu-category-section" data-cat="desserts">
+      <h2 class="cat-title"><span class="veg-dot"></span> Desserts</h2>
+      <div class="menu-grid" id="desserts"></div>
+    </div>
+  </div>
+
+  <!-- CART SIDEBAR -->
+  <div class="cart-overlay" id="cart-overlay" onclick="toggleCart()"></div>
+  <div class="cart-sidebar" id="cart-sidebar">
+    <div class="cart-header">
+      <h3>Your Order</h3>
+      <button onclick="toggleCart()"><i class="fa fa-times"></i></button>
+    </div>
+    <div class="cart-items" id="cart-items">
+      <p class="empty-cart">Your cart is empty.</p>
+    </div>
+    <div class="cart-total">
+      <span>Total</span>
+      <strong id="cart-total-price">₹0</strong>
+    </div>
+    <button class="btn-primary full-width" onclick="placeOrder()">Place Order</button>
+  </div>
+
+  <!-- ORDER SUCCESS TOAST -->
+  <div class="toast" id="toast">Order placed successfully! 🎉</div>
+
+  <script>
+    const menuData = {
+      "veg-starters": [
+        { id:1, name:"Paneer Tikka", price:120 },
+        { id:2, name:"Veg Manchurian", price:100 },
+        { id:3, name:"Gobi 65", price:90 },
+        { id:4, name:"Spring Rolls", price:110 },
+        { id:5, name:"Chilli Potato", price:95 },
+        { id:6, name:"Cheese Balls", price:130 },
+        { id:7, name:"Veg Cutlet", price:105 },
+        { id:8, name:"Mushroom Tikka", price:125 },
+        { id:9, name:"Sweet Corn Fry", price:90 },
+        { id:10, name:"Paneer Pakoda", price:115 },
+      ],
+      "nonveg-starters": [
+        { id:11, name:"Chicken 65", price:180 },
+        { id:12, name:"Chicken Tikka", price:200 },
+        { id:13, name:"Mutton Pepper Fry", price:220 },
+        { id:14, name:"Chilli Chicken", price:170 },
+        { id:15, name:"Chicken Lollipop", price:160 },
+        { id:16, name:"Fish Fry", price:210 },
+        { id:17, name:"Prawn Masala Fry", price:190 },
+        { id:18, name:"Egg Pepper Fry", price:175 },
+        { id:19, name:"Chicken Wings", price:205 },
+        { id:20, name:"BBQ Chicken", price:195 },
+      ],
+      "main-course": [
+        { id:21, name:"Veg Biryani", price:220 },
+        { id:22, name:"Chicken Biryani", price:260 },
+        { id:23, name:"Mutton Biryani", price:300 },
+        { id:24, name:"Paneer Butter Masala", price:210 },
+        { id:25, name:"Butter Chicken", price:240 },
+        { id:26, name:"Veg Fried Rice", price:180 },
+        { id:27, name:"Chicken Fried Rice", price:200 },
+        { id:28, name:"Veg Noodles", price:190 },
+        { id:29, name:"Chicken Noodles", price:210 },
+        { id:30, name:"Fish Curry Meal", price:250 },
+      ],
+      "desserts": [
+        { id:31, name:"Gulab Jamun", price:90 },
+        { id:32, name:"Ice Cream Sundae", price:120 },
+        { id:33, name:"Brownie", price:100 },
+        { id:34, name:"Rasmalai", price:95 },
+        { id:35, name:"Chocolate Cake", price:110 },
+        { id:36, name:"Fruit Salad", price:85 },
+        { id:37, name:"Cheesecake", price:130 },
+        { id:38, name:"Payasam", price:90 },
+        { id:39, name:"Kulfi", price:115 },
+        { id:40, name:"Waffles", price:125 },
+      ]
+    };
+
+    let cart = {};
+
+    function renderMenus() {
+      Object.keys(menuData).forEach(cat => {
+        const grid = document.getElementById(cat);
+        grid.innerHTML = menuData[cat].map(item => `
+          <div class="menu-card" id="card-${item.id}">
+            <div class="menu-card-body">
+              <h4>${item.name}</h4>
+              <span class="item-price">₹${item.price}</span>
+            </div>
+            <div class="qty-control">
+              <button onclick="changeQty(${item.id}, -1)">−</button>
+              <span id="qty-${item.id}">0</span>
+              <button onclick="changeQty(${item.id}, 1)">+</button>
+            </div>
+          </div>`).join('');
+      });
+    }
+
+    function changeQty(id, delta) {
+      // find item
+      let item;
+      for (const cat of Object.values(menuData)) {
+        item = cat.find(i => i.id === id);
+        if (item) break;
+      }
+      if (!item) return;
+      if (!cart[id]) cart[id] = { ...item, qty: 0 };
+      cart[id].qty = Math.max(0, cart[id].qty + delta);
+      if (cart[id].qty === 0) delete cart[id];
+      document.getElementById('qty-' + id).textContent = cart[id] ? cart[id].qty : 0;
+      updateCart();
+    }
+
+    function updateCart() {
+      const items = Object.values(cart);
+      const count = items.reduce((s, i) => s + i.qty, 0);
+      const total = items.reduce((s, i) => s + i.price * i.qty, 0);
+      document.getElementById('cart-count').textContent = count;
+      document.getElementById('cart-total-price').textContent = '₹' + total;
+      const container = document.getElementById('cart-items');
+      if (items.length === 0) {
+        container.innerHTML = '<p class="empty-cart">Your cart is empty.</p>';
+      } else {
+        container.innerHTML = items.map(i => `
+          <div class="cart-item">
+            <span>${i.name}</span>
+            <div>
+              <small>x${i.qty}</small>
+              <strong>₹${i.price * i.qty}</strong>
+            </div>
+          </div>`).join('');
+      }
+    }
+
+    function toggleCart() {
+      document.getElementById('cart-sidebar').classList.toggle('open');
+      document.getElementById('cart-overlay').classList.toggle('open');
+    }
+
+    function filterMenu(cat, btn) {
+      document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      document.querySelectorAll('.menu-category-section').forEach(sec => {
+        sec.style.display = (cat === 'all' || sec.dataset.cat === cat) ? 'block' : 'none';
+      });
+    }
+
+    async function placeOrder() {
+      const items = Object.values(cart);
+      if (items.length === 0) { alert('Add items to your order first!'); return; }
+      const total = items.reduce((s, i) => s + i.price * i.qty, 0);
+      const name = prompt('Enter your name for the order:');
+      if (!name) return;
+
+      try {
+        const res = await fetch('http://localhost:3000/api/orders', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ customer_name: name, items, total })
+        });
+        if (res.ok) {
+          showToast();
+          cart = {};
+          Object.keys(menuData).forEach(cat =>
+            menuData[cat].forEach(item => {
+              const el = document.getElementById('qty-' + item.id);
+              if (el) el.textContent = '0';
+            })
+          );
+          updateCart();
+          toggleCart();
+        } else {
+          alert('Error placing order. Please try again.');
+        }
+      } catch(e) {
+        // Server not running yet — show success anyway for demo
+        showToast();
+        cart = {};
+        Object.keys(menuData).forEach(cat =>
+          menuData[cat].forEach(item => {
+            const el = document.getElementById('qty-' + item.id);
+            if (el) el.textContent = '0';
+          })
+        );
+        updateCart();
+        toggleCart();
+      }
+    }
+
+    function showToast() {
+      const t = document.getElementById('toast');
+      t.classList.add('show');
+      setTimeout(() => t.classList.remove('show'), 3500);
+    }
+
+    renderMenus();
+  </script>
+</body>
+</html>

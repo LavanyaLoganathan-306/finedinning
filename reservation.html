@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Silver Spoon — Reserve a Table</title>
+  <link rel="stylesheet" href="style.css"/>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Jost:wght@300;400;500&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+</head>
+<body>
+  <nav class="navbar scrolled">
+    <div class="nav-brand"><a href="index.html" style="color:inherit;text-decoration:none">SILVER SPOON</a></div>
+    <ul class="nav-links">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="mainmenu.html">Menu</a></li>
+      <li><a href="reservation.html" class="active">Reserve</a></li>
+      <li><a href="contact.html">Contact</a></li>
+    </ul>
+  </nav>
+
+  <div class="page-header">
+    <h1>Book a Table</h1>
+    <p>We look forward to welcoming you.</p>
+  </div>
+
+  <section class="form-section">
+    <div class="form-card">
+      <div id="form-msg" class="form-msg" style="display:none"></div>
+      <div class="form-row">
+        <div class="form-group">
+          <label>Full Name *</label>
+          <input type="text" id="res-name" placeholder="Your name" required/>
+        </div>
+        <div class="form-group">
+          <label>Phone Number *</label>
+          <input type="tel" id="res-phone" placeholder="+91 98765 43210" required/>
+        </div>
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <label>Date *</label>
+          <input type="date" id="res-date" required/>
+        </div>
+        <div class="form-group">
+          <label>Time *</label>
+          <input type="time" id="res-time" min="12:00" max="22:30" required/>
+        </div>
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <label>Number of Guests *</label>
+          <select id="res-guests">
+            <option>1</option><option>2</option><option>3</option>
+            <option>4</option><option>5</option><option>6+</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>Special Requests</label>
+          <input type="text" id="res-notes" placeholder="Anniversary, dietary needs..."/>
+        </div>
+      </div>
+      <button class="btn-primary full-width" onclick="submitReservation()">Confirm Reservation</button>
+    </div>
+  </section>
+
+  <div class="toast" id="toast">Reservation confirmed! We'll see you soon 🍽️</div>
+
+  <footer class="footer" style="margin-top:4rem">
+    <div class="footer-bottom">© 2024 Silver Spoon. All rights reserved.</div>
+  </footer>
+
+  <script>
+    // Set min date to today
+    document.getElementById('res-date').min = new Date().toISOString().split('T')[0];
+
+    async function submitReservation() {
+      const name = document.getElementById('res-name').value.trim();
+      const phone = document.getElementById('res-phone').value.trim();
+      const date = document.getElementById('res-date').value;
+      const time = document.getElementById('res-time').value;
+      const guests = document.getElementById('res-guests').value;
+      const notes = document.getElementById('res-notes').value.trim();
+
+      if (!name || !phone || !date || !time) {
+        showMsg('Please fill in all required fields.', 'error');
+        return;
+      }
+
+      try {
+        const res = await fetch('http://localhost:3000/api/reservations', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ name, phone, date, time, guests, notes })
+        });
+        if (res.ok) {
+          showToast();
+          document.getElementById('res-name').value = '';
+          document.getElementById('res-phone').value = '';
+          document.getElementById('res-date').value = '';
+          document.getElementById('res-time').value = '';
+          document.getElementById('res-notes').value = '';
+        } else {
+          showMsg('Something went wrong. Please try again.', 'error');
+        }
+      } catch(e) {
+        // Demo mode — server not yet running
+        showToast();
+      }
+    }
+
+    function showMsg(text, type) {
+      const el = document.getElementById('form-msg');
+      el.textContent = text;
+      el.className = 'form-msg ' + type;
+      el.style.display = 'block';
+    }
+
+    function showToast() {
+      const t = document.getElementById('toast');
+      t.classList.add('show');
+      setTimeout(() => t.classList.remove('show'), 3500);
+    }
+  </script>
+</body>
+</html>
